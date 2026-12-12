@@ -3,117 +3,296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>B. Hemanth Sai Kumar</title>
+<title>B. Hemanth Sai Kumar | Portfolio</title>
 
+<!-- Google Fonts & Bootstrap -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
 <style>
+:root {
+    --bg-dark: #030712;
+    --card-bg: rgba(17, 24, 39, 0.65);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --accent-cyan: #38bdf8;
+    --accent-purple: #8b5cf6;
+    --text-muted: #9ca3af;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    font-family: 'Poppins', sans-serif;
-    color: white;
-    background: radial-gradient(circle at top, #1e3a8a, #020617);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #f9fafb;
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(at 15% 10%, rgba(56, 189, 248, 0.15) 0px, transparent 45%),
+        radial-gradient(at 85% 20%, rgba(139, 92, 246, 0.15) 0px, transparent 45%);
     overflow-x: hidden;
 }
 
-/* Animated Background */
+/* Subtle Grid Overlay */
 body::before {
     content: "";
     position: fixed;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(56,189,248,0.2) 10%, transparent 10%),
-                radial-gradient(circle, rgba(139,92,246,0.2) 10%, transparent 10%);
-    background-size: 80px 80px;
-    animation: moveBg 20s linear infinite;
+    inset: 0;
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
     z-index: -1;
+    pointer-events: none;
 }
 
-@keyframes moveBg {
-    from {transform: translate(0,0);}
-    to {transform: translate(-100px,-100px);}
+/* Floating Pill Navbar */
+.navbar-wrap {
+    position: fixed;
+    top: 18px;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
 }
 
-/* Navbar */
-.navbar {
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(12px);
+.nav-pill {
+    background: rgba(17, 24, 39, 0.75);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.nav-brand {
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.nav-brand span {
+    color: var(--accent-cyan);
+}
+
+.nav-links {
+    display: flex;
+    gap: 18px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.25s;
+}
+
+.nav-links a:hover {
+    color: #fff;
 }
 
 /* Hero */
 .hero {
-    height: 100vh;
+    min-height: 92vh;
     display: flex;
     align-items: center;
+    justify-content: center;
     text-align: center;
+    padding-top: 80px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: var(--accent-cyan);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan);
 }
 
 .hero h1 {
-    font-size: 3rem;
-    font-weight: bold;
-    text-shadow: 0 0 20px rgba(56,189,248,0.7);
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    background: linear-gradient(to right, #ffffff, #cbd5e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.typing-wrap {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: var(--text-muted);
+    margin: 12px 0 28px;
+    min-height: 2.2rem;
 }
 
 .typing {
-    color: #38bdf8;
+    color: var(--accent-cyan);
+    font-weight: 700;
+    border-right: 2px solid var(--accent-cyan);
+    padding-right: 4px;
 }
 
-/* Glass */
-.glass {
-    background: rgba(255,255,255,0.05);
-    border-radius: 15px;
-    padding: 25px;
-    backdrop-filter: blur(10px);
-    transition: 0.4s;
+/* Buttons */
+.btn-glow {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    color: #fff;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.glass:hover {
-    transform: translateY(-10px) scale(1.02);
-    box-shadow: 0 0 30px rgba(56,189,248,0.4);
+.btn-glow:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
 }
 
-/* Section */
-.section {
-    padding: 80px 0;
+.btn-outline-glass {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s, border-color 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
-/* Skills */
-.skill {
-    display: inline-block;
-    padding: 10px 15px;
-    margin: 6px;
+.btn-outline-glass:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Bento Cards */
+.bento-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
     border-radius: 20px;
-    background: linear-gradient(45deg, #38bdf8, #8b5cf6);
+    padding: 28px;
+    height: 100%;
+    backdrop-filter: blur(12px);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.bento-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56, 189, 248, 0.35);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+}
+
+.section-label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: var(--accent-cyan);
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* Skills Pills */
+.skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    margin: 5px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: all 0.25s ease;
+}
+
+.skill-chip:hover {
+    border-color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Project Tech Tags */
+.tech-tag {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(139, 92, 246, 0.15);
+    color: #c4b5fd;
+    border: 1px solid rgba(139, 92, 246, 0.25);
 }
 
 /* Mouse Glow */
 .cursor-glow {
     position: fixed;
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(circle, rgba(56,189,248,0.4), transparent 70%);
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.12), transparent 70%);
     pointer-events: none;
     border-radius: 50%;
     transform: translate(-50%, -50%);
     z-index: 0;
 }
 
-/* Fade animation */
-.fade {
+/* Reveal Animation */
+.reveal {
     opacity: 0;
-    transform: translateY(40px);
-    transition: 1s;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.show {
+.reveal.active {
     opacity: 1;
     transform: translateY(0);
 }
 
 /* Footer */
 .footer {
-    text-align: center;
-    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    padding: 32px 0;
+    margin-top: 60px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
 }
 </style>
 </head>
@@ -122,90 +301,203 @@ body::before {
 
 <div class="cursor-glow"></div>
 
-<!-- Navbar -->
-<nav class="navbar fixed-top navbar-dark">
-<div class="container">
-    <a class="navbar-brand" href="#">Hemanth</a>
+<!-- Floating Pill Navbar -->
+<div class="navbar-wrap">
+    <nav class="nav-pill">
+        <a class="nav-brand" href="#">Hemanth<span>.</span></a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
 </div>
-</nav>
 
-<!-- Hero -->
-<section class="hero">
-<div class="container">
-    <h1>B. HEMANTH SAI KUMAR</h1>
-    <h3>I am a <span class="typing"></span></h3>
-    <p>📱 9849826719 | 🎓 241FA04B50</p>
-</div>
+<!-- Hero Section -->
+<section class="hero container">
+    <div>
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            Available for Internships & Projects
+        </div>
+        <h1>B. HEMANTH SAI KUMAR</h1>
+        <div class="typing-wrap">
+            I am a <span class="typing"></span>
+        </div>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="#projects" class="btn-glow">
+                View My Work <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="tel:9849826719" class="btn-outline-glass">
+                <i class="bi bi-telephone"></i> 9849826719
+            </a>
+        </div>
+    </div>
 </section>
 
-<!-- About -->
-<section class="section container fade">
-<h2>About Me</h2>
-<div class="glass">
-<p>Passionate developer focused on modern UI and problem solving.</p>
-</div>
+<!-- Bento Grid: About & Student Profile -->
+<section id="about" class="container py-5 reveal">
+    <span class="section-label">Overview</span>
+    <h2 class="section-title">About & Profile</h2>
+    
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="bento-card">
+                <h5 class="fw-bold mb-3"><i class="bi bi-person-badge text-info me-2"></i>Who I Am</h5>
+                <p class="text-secondary mb-0" style="line-height: 1.75;">
+                    Passionate developer focused on crafting modern, responsive user interfaces and solving real-world engineering problems through clean code. I enjoy bridging design aesthetics with logical backend problem-solving.
+                </p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="bento-card d-flex flex-column justify-content-between">
+                <div>
+                    <h5 class="fw-bold mb-3"><i class="bi bi-mortarboard text-info me-2"></i>Academic ID</h5>
+                    <p class="fs-4 fw-bold text-white mb-1">241FA04B50</p>
+                    <p class="text-secondary small mb-0">Computer Science & Engineering</p>
+                </div>
+                <div class="mt-3 pt-3 border-top border-secondary border-opacity-25">
+                    <span class="text-secondary small"><i class="bi bi-geo-alt me-1"></i> India</span>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
-<!-- Skills -->
-<section class="section container fade">
-<h2>Skills</h2>
-<div>
-<span class="skill">Java</span>
-<span class="skill">Python</span>
-<span class="skill">HTML</span>
-<span class="skill">CSS</span>
-<span class="skill">Bootstrap</span>
-</div>
+<!-- Skills Section -->
+<section id="skills" class="container py-5 reveal">
+    <span class="section-label">Tech Stack</span>
+    <h2 class="section-title">Skills & Technologies</h2>
+    
+    <div class="bento-card">
+        <div class="d-flex flex-wrap">
+            <span class="skill-chip"><i class="bi bi-filetype-java text-warning"></i> Java</span>
+            <span class="skill-chip"><i class="bi bi-filetype-py text-info"></i> Python</span>
+            <span class="skill-chip"><i class="bi bi-filetype-html text-danger"></i> HTML5</span>
+            <span class="skill-chip"><i class="bi bi-filetype-css text-primary"></i> CSS3</span>
+            <span class="skill-chip"><i class="bi bi-bootstrap text-purple"></i> Bootstrap 5</span>
+            <span class="skill-chip"><i class="bi bi-palette text-info"></i> UI Design</span>
+        </div>
+    </div>
 </section>
 
-<!-- Projects -->
-<section class="section container fade">
-<h2>Projects</h2>
-<div class="glass">
-<h5>Smart Traffic Control System</h5>
-<p>Optimized signal flow and reduced congestion.</p>
-</div>
+<!-- Projects Section -->
+<section id="projects" class="container py-5 reveal">
+    <span class="section-label">Portfolio</span>
+    <h2 class="section-title">Featured Projects</h2>
+    
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="bento-card d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="p-2 rounded-3 bg-info bg-opacity-10 text-info">
+                            <i class="bi bi-stoplights fs-4"></i>
+                        </div>
+                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">Completed</span>
+                    </div>
+                    <h4 class="fw-bold mb-2">Smart Traffic Control System</h4>
+                    <p class="text-secondary mb-4">
+                        Optimized traffic signal flow dynamically based on lane density to reduce urban intersection congestion and idle wait times.
+                    </p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Automation</span>
+                    <span class="tech-tag">Problem Solving</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Placeholder Card for Next Project -->
+        <div class="col-md-6">
+            <div class="bento-card d-flex flex-column justify-content-between" style="border-style: dashed;">
+                <div>
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="p-2 rounded-3 bg-primary bg-opacity-10 text-primary">
+                            <i class="bi bi-window-sidebar fs-4"></i>
+                        </div>
+                        <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25">In Progress</span>
+                    </div>
+                    <h4 class="fw-bold mb-2">Personal Web Portfolio</h4>
+                    <p class="text-secondary mb-4">
+                        A responsive dark-mode Bento portfolio built with modern CSS glassmorphism, smooth animations, and Bootstrap 5.
+                    </p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <span class="tech-tag">HTML5</span>
+                    <span class="tech-tag">CSS3</span>
+                    <span class="tech-tag">Bootstrap</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="container py-5 reveal">
+    <div class="bento-card text-center py-5">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="fw-bold mb-3">Let's Build Something Together</h2>
+        <p class="text-secondary mx-auto mb-4" style="max-width: 500px;">
+            Feel free to reach out for collaborations, hackathons, or web development opportunities.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="tel:9849826719" class="btn-glow">
+                <i class="bi bi-telephone-fill"></i> Call +91 9849826719
+            </a>
+            <a href="mailto:hemanth@example.com" class="btn-outline-glass">
+                <i class="bi bi-envelope-fill"></i> Send Email
+            </a>
+        </div>
+    </div>
 </section>
 
 <!-- Footer -->
-<div class="footer">
-<p>© 2026 B. Hemanth Sai Kumar</p>
-</div>
+<footer class="footer text-center">
+    <div class="container">
+        <p class="mb-0">© 2026 B. Hemanth Sai Kumar • ID: 241FA04B50</p>
+    </div>
+</footer>
 
 <script>
-// Typing
+// Typing Effect
 const words = ["Web Developer", "Programmer", "UI Designer"];
-let i=0,j=0,word="",del=false;
+let i = 0, j = 0, del = false;
 
-function type(){
-    word = words[i];
-    document.querySelector(".typing").textContent = word.substring(0,j);
+function type() {
+    const word = words[i];
+    document.querySelector(".typing").textContent = word.substring(0, j);
 
-    if(!del && j<word.length) j++;
-    else if(del && j>0) j--;
-    else {
-        del=!del;
-        if(!del) i=(i+1)%words.length;
+    if (!del && j < word.length) {
+        j++;
+    } else if (del && j > 0) {
+        j--;
+    } else {
+        del = !del;
+        if (!del) i = (i + 1) % words.length;
     }
-    setTimeout(type,100);
+    setTimeout(type, del ? 60 : 110);
 }
 type();
 
-// Scroll fade
-const fades = document.querySelectorAll(".fade");
-window.addEventListener("scroll", ()=>{
-    fades.forEach(el=>{
-        if(el.getBoundingClientRect().top < window.innerHeight-100){
-            el.classList.add("show");
+// Smooth IntersectionObserver Reveal
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
         }
     });
-});
+}, { threshold: 0.15 });
 
-// Cursor glow
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// Cursor Glow
 const glow = document.querySelector(".cursor-glow");
-document.addEventListener("mousemove", e=>{
-    glow.style.left = e.clientX+"px";
-    glow.style.top = e.clientY+"px";
+document.addEventListener("mousemove", e => {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
 });
 </script>
 
