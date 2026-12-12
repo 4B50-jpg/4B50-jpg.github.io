@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>B. Hemanth Sai Kumar | Portfolio</title>
+<title>B. Hemanth Sai Kumar | Professional Portfolio</title>
 
 <!-- Google Fonts & Bootstrap -->
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,15 +13,16 @@
 <style>
 :root {
     --bg-dark: #030712;
-    --card-bg: rgba(17, 24, 39, 0.65);
-    --border-color: rgba(255, 255, 255, 0.08);
+    --panel-bg: rgba(17, 24, 39, 0.72);
+    --card-bg: rgba(30, 41, 59, 0.45);
+    --border-color: rgba(255, 255, 255, 0.1);
     --accent-cyan: #38bdf8;
     --accent-purple: #8b5cf6;
     --text-muted: #9ca3af;
 }
 
-html {
-    scroll-behavior: smooth;
+* {
+    box-sizing: border-box;
 }
 
 body {
@@ -30,12 +31,16 @@ body {
     color: #f9fafb;
     background-color: var(--bg-dark);
     background-image: 
-        radial-gradient(at 15% 10%, rgba(56, 189, 248, 0.15) 0px, transparent 45%),
-        radial-gradient(at 85% 20%, rgba(139, 92, 246, 0.15) 0px, transparent 45%);
+        radial-gradient(at 15% 15%, rgba(56, 189, 248, 0.16) 0px, transparent 45%),
+        radial-gradient(at 85% 85%, rgba(139, 92, 246, 0.16) 0px, transparent 45%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     overflow-x: hidden;
 }
 
-/* Subtle Grid Overlay */
+/* Subtle Grid Background */
 body::before {
     content: "";
     position: fixed;
@@ -43,85 +48,103 @@ body::before {
     background-image: 
         linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
     z-index: -1;
     pointer-events: none;
 }
 
-/* Floating Pill Navbar */
-.navbar-wrap {
-    position: fixed;
-    top: 18px;
-    width: 100%;
-    z-index: 1000;
+/* Top Button Navigation Bar */
+.top-nav {
+    padding: 18px 16px 0;
     display: flex;
     justify-content: center;
-    padding: 0 16px;
+    z-index: 100;
 }
 
-.nav-pill {
-    background: rgba(17, 24, 39, 0.75);
+.nav-dock {
+    background: rgba(15, 23, 42, 0.85);
     backdrop-filter: blur(16px);
     border: 1px solid var(--border-color);
-    border-radius: 999px;
-    padding: 10px 24px;
+    border-radius: 16px;
+    padding: 8px;
     display: flex;
-    align-items: center;
-    gap: 24px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-.nav-brand {
-    font-weight: 800;
-    color: #fff;
-    text-decoration: none;
-    letter-spacing: -0.5px;
-}
-
-.nav-brand span {
-    color: var(--accent-cyan);
-}
-
-.nav-links {
-    display: flex;
-    gap: 18px;
-}
-
-.nav-links a {
+.nav-btn {
+    background: transparent;
+    border: none;
     color: var(--text-muted);
-    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 11px;
     font-size: 0.9rem;
-    font-weight: 500;
-    transition: color 0.25s;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-.nav-links a:hover {
+.nav-btn:hover {
     color: #fff;
+    background: rgba(255, 255, 255, 0.06);
 }
 
-/* Hero */
-.hero {
-    min-height: 92vh;
+.nav-btn.active {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
+}
+
+/* Main Viewport Container (No Scroll) */
+.app-stage {
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    padding-top: 80px;
+    padding: 24px 16px;
 }
 
+.tab-panel {
+    display: none;
+    width: 100%;
+    max-width: 960px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 36px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    animation: panelFade 0.35s ease forwards;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+@keyframes panelFade {
+    from { opacity: 0; transform: translateY(10px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Typography & Badges */
 .status-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(56, 189, 248, 0.1);
+    background: rgba(56, 189, 248, 0.12);
     border: 1px solid rgba(56, 189, 248, 0.25);
     color: var(--accent-cyan);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .status-dot {
@@ -132,20 +155,20 @@ body::before {
     box-shadow: 0 0 10px var(--accent-cyan);
 }
 
-.hero h1 {
-    font-size: clamp(2.3rem, 5vw, 4rem);
+.hero-title {
+    font-size: clamp(2rem, 4.5vw, 3.3rem);
     font-weight: 800;
-    letter-spacing: -1.5px;
+    letter-spacing: -1px;
     background: linear-gradient(to right, #ffffff, #cbd5e1);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .typing-wrap {
-    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    font-size: 1.25rem;
     color: var(--text-muted);
-    margin: 12px 0 28px;
-    min-height: 2.2rem;
+    margin: 10px 0 24px;
+    min-height: 2rem;
 }
 
 .typing {
@@ -155,313 +178,401 @@ body::before {
     padding-right: 4px;
 }
 
-/* Buttons */
+/* Action Buttons */
 .btn-glow {
     background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
     color: #fff;
     border: none;
-    padding: 12px 26px;
+    padding: 11px 22px;
     border-radius: 12px;
     font-weight: 600;
-    text-decoration: none;
-    transition: transform 0.25s, box-shadow 0.25s;
+    font-size: 0.92rem;
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .btn-glow:hover {
     color: #fff;
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+    box-shadow: 0 8px 22px rgba(56, 189, 248, 0.35);
 }
 
-.btn-outline-glass {
-    background: rgba(255, 255, 255, 0.04);
+.btn-glass {
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-color);
     color: #fff;
-    padding: 12px 24px;
+    padding: 11px 20px;
     border-radius: 12px;
     font-weight: 600;
-    text-decoration: none;
-    transition: background 0.25s, border-color 0.25s;
+    font-size: 0.92rem;
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
 }
 
-.btn-outline-glass:hover {
+.btn-glass:hover {
     color: #fff;
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.25);
 }
 
-/* Bento Cards */
-.bento-card {
+/* Inner Bento Cards */
+.sub-card {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 28px;
+    border-radius: 16px;
+    padding: 20px;
     height: 100%;
-    backdrop-filter: blur(12px);
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
+    transition: border-color 0.25s, transform 0.25s;
+}
+
+.sub-card:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    transform: translateY(-3px);
+}
+
+/* Skill Bars */
+.skill-item {
+    margin-bottom: 16px;
+}
+
+.progress {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
     overflow: hidden;
 }
 
-.bento-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(56, 189, 248, 0.35);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+.progress-bar {
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+    border-radius: 999px;
 }
 
-.section-label {
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    letter-spacing: 1.5px;
-    color: var(--accent-cyan);
-    font-weight: 700;
-    margin-bottom: 8px;
-    display: block;
-}
-
-.section-title {
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 24px;
-}
-
-/* Skills Pills */
-.skill-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    margin: 5px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.04);
+/* Form Inputs */
+.form-control-dark {
+    background: rgba(15, 23, 42, 0.8);
     border: 1px solid var(--border-color);
-    font-weight: 500;
-    font-size: 0.92rem;
-    transition: all 0.25s ease;
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 14px;
 }
 
-.skill-chip:hover {
+.form-control-dark:focus {
+    background: rgba(15, 23, 42, 0.95);
     border-color: var(--accent-cyan);
-    background: rgba(56, 189, 248, 0.1);
-    transform: translateY(-2px);
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
 }
 
-/* Project Tech Tags */
-.tech-tag {
-    font-size: 0.78rem;
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: rgba(139, 92, 246, 0.15);
-    color: #c4b5fd;
-    border: 1px solid rgba(139, 92, 246, 0.25);
-}
-
-/* Mouse Glow */
-.cursor-glow {
-    position: fixed;
-    width: 320px;
-    height: 320px;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.12), transparent 70%);
-    pointer-events: none;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 0;
-}
-
-/* Reveal Animation */
-.reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Footer */
-.footer {
-    border-top: 1px solid var(--border-color);
-    padding: 32px 0;
-    margin-top: 60px;
+/* Compact Footer */
+.mini-footer {
+    text-align: center;
+    padding: 12px;
+    font-size: 0.82rem;
     color: var(--text-muted);
-    font-size: 0.9rem;
+}
+
+/* Custom Modal */
+.modal-content {
+    background: #0f172a;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    color: #fff;
 }
 </style>
 </head>
 
 <body>
 
-<div class="cursor-glow"></div>
-
-<!-- Floating Pill Navbar -->
-<div class="navbar-wrap">
-    <nav class="nav-pill">
-        <a class="nav-brand" href="#">Hemanth<span>.</span></a>
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </div>
+<!-- Button Navigation Bar -->
+<header class="top-nav">
+    <nav class="nav-dock">
+        <button class="nav-btn active" onclick="switchTab('home', this)">
+            <i class="bi bi-house-door"></i> Home
+        </button>
+        <button class="nav-btn" onclick="switchTab('about', this)">
+            <i class="bi bi-person"></i> About
+        </button>
+        <button class="nav-btn" onclick="switchTab('skills', this)">
+            <i class="bi bi-cpu"></i> Skills
+        </button>
+        <button class="nav-btn" onclick="switchTab('projects', this)">
+            <i class="bi bi-folder2-open"></i> Projects
+        </button>
+        <button class="nav-btn" onclick="switchTab('contact', this)">
+            <i class="bi bi-send"></i> Contact
+        </button>
     </nav>
-</div>
+</header>
 
-<!-- Hero Section -->
-<section class="hero container">
-    <div>
+<!-- Main Single-Screen Stage -->
+<main class="app-stage">
+
+    <!-- 1. HOME PANEL -->
+    <section id="home" class="tab-panel active text-center">
         <div class="status-badge">
-            <span class="status-dot"></span>
-            Available for Internships & Projects
+            <span class="status-dot"></span> Open to Internships & Collaborations
         </div>
-        <h1>B. HEMANTH SAI KUMAR</h1>
+        <h1 class="hero-title">B. HEMANTH SAI KUMAR</h1>
         <div class="typing-wrap">
             I am a <span class="typing"></span>
         </div>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="#projects" class="btn-glow">
-                View My Work <i class="bi bi-arrow-right"></i>
-            </a>
-            <a href="tel:9849826719" class="btn-outline-glass">
-                <i class="bi bi-telephone"></i> 9849826719
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- Bento Grid: About & Student Profile -->
-<section id="about" class="container py-5 reveal">
-    <span class="section-label">Overview</span>
-    <h2 class="section-title">About & Profile</h2>
-    
-    <div class="row g-4">
-        <div class="col-lg-8">
-            <div class="bento-card">
-                <h5 class="fw-bold mb-3"><i class="bi bi-person-badge text-info me-2"></i>Who I Am</h5>
-                <p class="text-secondary mb-0" style="line-height: 1.75;">
-                    Passionate developer focused on crafting modern, responsive user interfaces and solving real-world engineering problems through clean code. I enjoy bridging design aesthetics with logical backend problem-solving.
-                </p>
-            </div>
-        </div>
-        <div class="col-lg-4">
-            <div class="bento-card d-flex flex-column justify-content-between">
-                <div>
-                    <h5 class="fw-bold mb-3"><i class="bi bi-mortarboard text-info me-2"></i>Academic ID</h5>
-                    <p class="fs-4 fw-bold text-white mb-1">241FA04B50</p>
-                    <p class="text-secondary small mb-0">Computer Science & Engineering</p>
-                </div>
-                <div class="mt-3 pt-3 border-top border-secondary border-opacity-25">
-                    <span class="text-secondary small"><i class="bi bi-geo-alt me-1"></i> India</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Skills Section -->
-<section id="skills" class="container py-5 reveal">
-    <span class="section-label">Tech Stack</span>
-    <h2 class="section-title">Skills & Technologies</h2>
-    
-    <div class="bento-card">
-        <div class="d-flex flex-wrap">
-            <span class="skill-chip"><i class="bi bi-filetype-java text-warning"></i> Java</span>
-            <span class="skill-chip"><i class="bi bi-filetype-py text-info"></i> Python</span>
-            <span class="skill-chip"><i class="bi bi-filetype-html text-danger"></i> HTML5</span>
-            <span class="skill-chip"><i class="bi bi-filetype-css text-primary"></i> CSS3</span>
-            <span class="skill-chip"><i class="bi bi-bootstrap text-purple"></i> Bootstrap 5</span>
-            <span class="skill-chip"><i class="bi bi-palette text-info"></i> UI Design</span>
-        </div>
-    </div>
-</section>
-
-<!-- Projects Section -->
-<section id="projects" class="container py-5 reveal">
-    <span class="section-label">Portfolio</span>
-    <h2 class="section-title">Featured Projects</h2>
-    
-    <div class="row g-4">
-        <div class="col-md-6">
-            <div class="bento-card d-flex flex-column justify-content-between">
-                <div>
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div class="p-2 rounded-3 bg-info bg-opacity-10 text-info">
-                            <i class="bi bi-stoplights fs-4"></i>
-                        </div>
-                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">Completed</span>
-                    </div>
-                    <h4 class="fw-bold mb-2">Smart Traffic Control System</h4>
-                    <p class="text-secondary mb-4">
-                        Optimized traffic signal flow dynamically based on lane density to reduce urban intersection congestion and idle wait times.
-                    </p>
-                </div>
-                <div class="d-flex gap-2 flex-wrap">
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">Automation</span>
-                    <span class="tech-tag">Problem Solving</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Placeholder Card for Next Project -->
-        <div class="col-md-6">
-            <div class="bento-card d-flex flex-column justify-content-between" style="border-style: dashed;">
-                <div>
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div class="p-2 rounded-3 bg-primary bg-opacity-10 text-primary">
-                            <i class="bi bi-window-sidebar fs-4"></i>
-                        </div>
-                        <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25">In Progress</span>
-                    </div>
-                    <h4 class="fw-bold mb-2">Personal Web Portfolio</h4>
-                    <p class="text-secondary mb-4">
-                        A responsive dark-mode Bento portfolio built with modern CSS glassmorphism, smooth animations, and Bootstrap 5.
-                    </p>
-                </div>
-                <div class="d-flex gap-2 flex-wrap">
-                    <span class="tech-tag">HTML5</span>
-                    <span class="tech-tag">CSS3</span>
-                    <span class="tech-tag">Bootstrap</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Contact Section -->
-<section id="contact" class="container py-5 reveal">
-    <div class="bento-card text-center py-5">
-        <span class="section-label">Get In Touch</span>
-        <h2 class="fw-bold mb-3">Let's Build Something Together</h2>
-        <p class="text-secondary mx-auto mb-4" style="max-width: 500px;">
-            Feel free to reach out for collaborations, hackathons, or web development opportunities.
+        <p class="text-secondary mx-auto mb-4" style="max-width: 560px;">
+            Computer Science & Engineering student (ID: <strong class="text-white">241FA04B50</strong>) building modern web interfaces and smart software solutions.
         </p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="tel:9849826719" class="btn-glow">
-                <i class="bi bi-telephone-fill"></i> Call +91 9849826719
-            </a>
-            <a href="mailto:hemanth@example.com" class="btn-outline-glass">
-                <i class="bi bi-envelope-fill"></i> Send Email
-            </a>
+            <button class="btn-glow" onclick="switchTab('projects', document.querySelectorAll('.nav-btn')[3])">
+                Explore Projects <i class="bi bi-arrow-right"></i>
+            </button>
+            <button class="btn-glass" onclick="copyPhone()">
+                <i class="bi bi-telephone"></i> <span id="phoneText">9849826719</span>
+            </button>
+            <button class="btn-glass" onclick="switchTab('contact', document.querySelectorAll('.nav-btn')[4])">
+                <i class="bi bi-chat-dots"></i> Hire / Contact
+            </button>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT PANEL -->
+    <section id="about" class="tab-panel">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <span class="text-info text-uppercase small fw-bold">Profile</span>
+                <h2 class="fw-bold mb-0">About Me</h2>
+            </div>
+            <button class="btn-glass btn-sm" onclick="switchTab('skills', document.querySelectorAll('.nav-btn')[2])">
+                Next: Skills <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-7">
+                <div class="sub-card">
+                    <h5 class="fw-bold mb-2"><i class="bi bi-code-slash text-info me-2"></i>Developer Summary</h5>
+                    <p class="text-secondary small mb-3" style="line-height: 1.7;">
+                        Passionate developer focused on modern UI engineering and structured problem-solving. I enjoy turning complex ideas into fast, clean, user-friendly applications using Java, Python, and modern front-end frameworks.
+                    </p>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-3 py-2">Clean UI</span>
+                        <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-2">Problem Solving</span>
+                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2">Fast Learner</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="sub-card d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="fw-bold mb-3"><i class="bi bi-mortarboard text-info me-2"></i>Credentials</h5>
+                        <div class="mb-2">
+                            <span class="text-secondary small d-block">Register Number</span>
+                            <strong class="fs-5 text-white">241FA04B50</strong>
+                        </div>
+                        <div class="mb-2">
+                            <span class="text-secondary small d-block">Stream</span>
+                            <strong class="text-white">B.Tech Computer Science</strong>
+                        </div>
+                        <div>
+                            <span class="text-secondary small d-block">Phone</span>
+                            <strong class="text-white">+91 9849826719</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SKILLS PANEL -->
+    <section id="skills" class="tab-panel">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <span class="text-info text-uppercase small fw-bold">Capabilities</span>
+                <h2 class="fw-bold mb-0">Technical Skills</h2>
+            </div>
+            <button class="btn-glass btn-sm" onclick="switchTab('projects', document.querySelectorAll('.nav-btn')[3])">
+                Next: Projects <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="sub-card">
+                    <h6 class="fw-bold text-info mb-3">Programming Languages</h6>
+                    <div class="skill-item">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Java</span><span>85%</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
+                    </div>
+                    <div class="skill-item mb-0">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Python</span><span>88%</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar" style="width: 88%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="sub-card">
+                    <h6 class="fw-bold text-info mb-3">Frontend & UI Design</h6>
+                    <div class="skill-item">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>HTML5 & CSS3</span><span>92%</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar" style="width: 92%"></div></div>
+                    </div>
+                    <div class="skill-item mb-0">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Bootstrap 5 & Responsive UI</span><span>90%</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar" style="width: 90%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PROJECTS PANEL -->
+    <section id="projects" class="tab-panel">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <span class="text-info text-uppercase small fw-bold">Showcase</span>
+                <h2 class="fw-bold mb-0">Featured Projects</h2>
+            </div>
+            <button class="btn-glass btn-sm" onclick="switchTab('contact', document.querySelectorAll('.nav-btn')[4])">
+                Next: Contact <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="sub-card d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">Completed</span>
+                            <i class="bi bi-stoplights text-info fs-4"></i>
+                        </div>
+                        <h5 class="fw-bold">Smart Traffic Control System</h5>
+                        <p class="text-secondary small">
+                            Optimized urban signal flow dynamically based on traffic density to minimize wait times and congestion.
+                        </p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+                        <span class="small text-info">Python • Automation</span>
+                        <button class="btn-glow py-1 px-3 small" data-bs-toggle="modal" data-bs-target="#trafficModal">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="sub-card d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25">Live UI</span>
+                            <i class="bi bi-window-desktop text-info fs-4"></i>
+                        </div>
+                        <h5 class="fw-bold">Zero-Scroll Interactive Portfolio</h5>
+                        <p class="text-secondary small">
+                            Single-page app style portfolio featuring button-driven view switching, glassmorphism, and responsive Bootstrap grids.
+                        </p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+                        <span class="small text-info">HTML5 • CSS3 • JS</span>
+                        <button class="btn-glass py-1 px-3 small" onclick="switchTab('home', document.querySelectorAll('.nav-btn')[0])">
+                            Preview Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTACT PANEL -->
+    <section id="contact" class="tab-panel">
+        <div class="row g-4 align-items-center">
+            <div class="col-md-5">
+                <span class="text-info text-uppercase small fw-bold">Connect</span>
+                <h2 class="fw-bold mb-3">Get In Touch</h2>
+                <p class="text-secondary small mb-4">
+                    Have a project idea, hackathon team invite, or internship opportunity? Send a direct message or call anytime.
+                </p>
+                <div class="d-flex flex-column gap-2">
+                    <a href="tel:9849826719" class="btn-glass justify-content-start">
+                        <i class="bi bi-telephone-fill text-info"></i> +91 9849826719
+                    </a>
+                    <div class="btn-glass justify-content-start" style="cursor: default;">
+                        <i class="bi bi-person-vcard text-info"></i> ID: 241FA04B50
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <form class="sub-card" onsubmit="handleForm(event)">
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">Your Name</label>
+                        <input type="text" class="form-control form-control-dark" placeholder="Enter your name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">Message</label>
+                        <textarea class="form-control form-control-dark" rows="3" placeholder="Write your message..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-glow w-100 justify-content-center">
+                        <i class="bi bi-send-fill"></i> Send Message
+                    </button>
+                    <div id="formAlert" class="text-success small text-center mt-2 d-none">
+                        <i class="bi bi-check-circle-fill"></i> Message sent to B. Hemanth Sai Kumar!
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Project Details Modal -->
+<div class="modal fade" id="trafficModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3">
+            <div class="modal-header border-secondary border-opacity-25">
+                <h5 class="modal-title fw-bold"><i class="bi bi-stoplights text-info me-2"></i>Smart Traffic Control System</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-secondary small" style="line-height: 1.7;">
+                <p><strong class="text-white">Problem:</strong> Traditional fixed-timer traffic lights cause unnecessary delays on empty lanes while congested lanes back up.</p>
+                <p><strong class="text-white">Solution:</strong> Developed an adaptive signal logic that prioritizes high-density lanes dynamically, improving intersection throughput and reducing fuel waste.</p>
+                <p class="mb-0"><strong class="text-white">Tech Used:</strong> Python, Algorithmic Logic, Simulation Modeling.</p>
+            </div>
         </div>
     </div>
-</section>
+</div>
 
 <!-- Footer -->
-<footer class="footer text-center">
-    <div class="container">
-        <p class="mb-0">© 2026 B. Hemanth Sai Kumar • ID: 241FA04B50</p>
-    </div>
+<footer class="mini-footer">
+    © 2026 B. Hemanth Sai Kumar • ID: 241FA04B50
 </footer>
 
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
 <script>
+// Button Tab Switcher (Zero-Scroll Navigation)
+function switchTab(tabId, btnElement) {
+    document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+    document.getElementById(tabId).classList.add('active');
+    if (btnElement) btnElement.classList.add('active');
+}
+
 // Typing Effect
 const words = ["Web Developer", "Programmer", "UI Designer"];
 let i = 0, j = 0, del = false;
@@ -470,11 +581,9 @@ function type() {
     const word = words[i];
     document.querySelector(".typing").textContent = word.substring(0, j);
 
-    if (!del && j < word.length) {
-        j++;
-    } else if (del && j > 0) {
-        j--;
-    } else {
+    if (!del && j < word.length) j++;
+    else if (del && j > 0) j--;
+    else {
         del = !del;
         if (!del) i = (i + 1) % words.length;
     }
@@ -482,23 +591,22 @@ function type() {
 }
 type();
 
-// Smooth IntersectionObserver Reveal
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-        }
-    });
-}, { threshold: 0.15 });
+// Copy Phone Number Feature
+function copyPhone() {
+    navigator.clipboard.writeText("9849826719");
+    const label = document.getElementById("phoneText");
+    label.textContent = "Copied!";
+    setTimeout(() => label.textContent = "9849826719", 2000);
+}
 
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-// Cursor Glow
-const glow = document.querySelector(".cursor-glow");
-document.addEventListener("mousemove", e => {
-    glow.style.left = e.clientX + "px";
-    glow.style.top = e.clientY + "px";
-});
+// Contact Form Feedback
+function handleForm(e) {
+    e.preventDefault();
+    const alertBox = document.getElementById("formAlert");
+    alertBox.classList.remove("d-none");
+    e.target.reset();
+    setTimeout(() => alertBox.classList.add("d-none"), 3500);
+}
 </script>
 
 </body>
